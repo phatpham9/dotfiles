@@ -36,7 +36,7 @@ A fully automated dotfiles repository that sets up a complete development enviro
 - **Containers**: docker, docker-compose, kubectl, k3d
 - **Infrastructure**: opentofu
 - **Secrets Management**: sops
-- **Cloud** (commented out by default; uncomment in `apps/cli/Brewfile` to enable): awscli, gcloud-cli, azure-cli, tailscale
+- **Cloud**: tailscale (mesh VPN); awscli, gcloud-cli, azure-cli are commented out by default in `apps/cli/Brewfile`
 - **AI/ML Tools**: CodeGraph CLI, hf (Hugging Face CLI), OpenViking, MarkItDown
 - **Language Servers & Linters**: gopls (Go), rust-analyzer (Rust), golangci-lint, tofu-ls (OpenTofu)
 - **Utilities**: starship (prompt), direnv, jq, yq, bat, ripgrep, ffmpeg

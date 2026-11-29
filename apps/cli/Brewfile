@@ -43,7 +43,7 @@ brew "sops"
 # brew "awscli"
 # cask "gcloud-cli"
 # brew "azure-cli"
-# brew "tailscale"
+brew "tailscale"
 
 ### ai/ml tools
 brew "hf"
