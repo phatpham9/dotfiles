@@ -75,6 +75,7 @@ marketplace_source() {
     superpowers-marketplace) echo "obra/superpowers-marketplace" ;;
     claude-code-workflows) echo "wshobson/agents" ;;
     ai-lsp) echo "${DIR}/lsp" ;;
+    taste-skill) echo "leonxlnx/taste-skill" ;;
     *)
       echo "Unknown marketplace: $1" >&2
       return 1
@@ -91,12 +92,16 @@ each_plugin() {
     line="$(trim "${line%%#*}")"
     [ -z "$line" ] && continue
 
+    case "${line}" in
+      ?*@?*) ;;
+      *)
+        echo "Invalid plugin entry (expected plugin@marketplace): ${line}" >&2
+        exit 1
+        ;;
+    esac
+
     plugin="${line%@*}"
     marketplace="${line##*@}"
-    if [ "${plugin}" = "${marketplace}" ]; then
-      echo "Invalid plugin entry (expected plugin@marketplace): ${line}" >&2
-      exit 1
-    fi
 
     printf '%s\t%s\n' "$plugin" "$marketplace"
   done < "$file"

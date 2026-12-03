@@ -4,6 +4,7 @@ mattpocock-skills@claude-plugins-official
 
 # Companions
 frontend-design@claude-plugins-official
+taste-skill@taste-skill
 typescript-lsp@claude-plugins-official
 claude-md-management@claude-plugins-official
 security-guidance@claude-plugins-official

@@ -91,7 +91,7 @@ The following tools are automatically configured:
 
 7. **AI (Claude Code)** (`configs/ai`)
    - Installs the Superpowers and Matt Pocock skill plugins from the official Claude Code marketplace
-   - Adds companion plugins (`frontend-design`, `typescript-lsp`, `claude-md-management`, `security-guidance`, `hookify`)
+   - Adds companion plugins (`frontend-design`, `taste-skill` from the third-party `Leonxlnx/taste-skill` marketplace, `typescript-lsp`, `claude-md-management`, `security-guidance`, `hookify`)
    - Adds subagent packs: `pr-review-toolkit`, `claude-security`, and selected `wshobson/agents` domain plugins (TypeScript, Python, Go/Rust, security, Kubernetes, observability, Terraform/cloud)
    - Adds language servers: `gopls-lsp`, `rust-analyzer-lsp`, and a local `tofu-ls` LSP plugin
    - Configures MCP servers from `configs/ai/mcp.json` (GitHub via a header-helper script that reuses the `gh` CLI login; Chrome DevTools via `npx`) plus the Context7 MCP plugin, and installs Microsoft's Playwright CLI (`playwright-cli`) with its version-matched skill for browser automation; the optional `huggingface-skills` plugin supplies the Hugging Face MCP server
