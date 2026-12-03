@@ -152,6 +152,10 @@ If there is no `.codegraph/` directory, skip CodeGraph entirely — indexing is 
 - Browser automation / UI verification: use the `playwright-cli` skill. Reserve
   the `chrome-devtools` MCP for performance traces, Lighthouse, heap snapshots,
   network, and CSS debugging.
+- Frontend design: for landing pages, company/marketing sites, and "looks
+  AI-made" redesigns, use `taste-skill:design-taste-frontend`; it verifies in a
+  real browser and needs Node 22+ and Chrome. Use `frontend-design` for
+  in-app UI direction.
 - Debugging: `mattpocock-skills:diagnosing-bugs` for hypothesis-driven work in
   known code; `superpowers:systematic-debugging` for unfamiliar code or
   regressions.

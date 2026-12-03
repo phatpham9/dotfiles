@@ -14,7 +14,7 @@ trim() {
 
 marketplaces="$(claude plugin marketplace list 2>/dev/null || true)"
 
-for marketplace in claude-plugins-official superpowers-marketplace claude-code-workflows ai-lsp; do
+for marketplace in claude-plugins-official superpowers-marketplace claude-code-workflows ai-lsp taste-skill; do
   if grep -q "$marketplace" <<<"$marketplaces"; then
     echo "-> Updating marketplace ${marketplace}"
     claude plugin marketplace update "$marketplace"
@@ -32,9 +32,13 @@ upgrade_file() {
     line="$(trim "${line%%#*}")"
     [ -z "$line" ] && continue
 
+    case "$line" in
+      *@?*) ;;
+      *) continue ;;
+    esac
+
     plugin="${line%@*}"
     marketplace="${line##*@}"
-    [ "$plugin" = "$marketplace" ] && continue
 
     if grep -qE "(^|[^[:alnum:]-])${plugin}(@|[^[:alnum:]-]|$)" <<<"$installed"; then
       echo "-> Updating ${plugin}"
