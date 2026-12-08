@@ -12,7 +12,7 @@ source "${DIR}/../../utils/create_symlink.sh"
 source "${DIR}/../../utils/is_macos.sh"
 
 install_launch_agent() {
-  local label="$1" template="$2"
+  local label="$1" template="$2" plist attempt waited
 
   if ! command -v openviking-server >/dev/null 2>&1; then
     echo "-> openviking-server not installed; skipping ${label} launch agent"
@@ -20,22 +20,31 @@ install_launch_agent() {
   fi
 
   mkdir -p "${LAUNCH_AGENTS_DIR}" "${OPENVIKING_DIR}/logs"
-  sed "s#__HOME__#${HOME}#g" \
-    "${DIR}/${template}" \
-    > "${LAUNCH_AGENTS_DIR}/${label}.plist"
+  plist="${LAUNCH_AGENTS_DIR}/${label}.plist"
+  sed "s#__HOME__#${HOME}#g" "${DIR}/${template}" > "${plist}"
 
-  launchctl bootout "gui/$(id -u)/${label}" 2>/dev/null || true
-
-  # bootout can race with bootstrap; retry briefly until the service is removed
-  local attempt
   for attempt in 1 2 3; do
-    if launchctl bootstrap "gui/$(id -u)" "${LAUNCH_AGENTS_DIR}/${label}.plist" 2>/dev/null; then
-      return
+    launchctl bootout "gui/$(id -u)/${label}" 2>/dev/null || true
+
+    # bootout returns before the previous process exits; wait for launchd to
+    # finish unloading so bootstrap does not race with the teardown
+    waited=0
+    while launchctl print "gui/$(id -u)/${label}" >/dev/null 2>&1 && [ "${waited}" -lt 10 ]; do
+      sleep 1
+      waited=$((waited + 1))
+    done
+
+    if launchctl bootstrap "gui/$(id -u)" "${plist}"; then
+      # bootstrap succeeds even when the program exits immediately; confirm the
+      # job is still running before treating the agent as installed
+      sleep 2
+      if launchctl print "gui/$(id -u)/${label}" 2>/dev/null | grep -q "state = running"; then
+        return
+      fi
     fi
-    sleep 1
   done
 
-  echo "-> Failed to load ${label} launch agent" >&2
+  echo "-> Failed to load ${label} launch agent; check ${OPENVIKING_DIR}/logs/" >&2
   return 1
 }
 
